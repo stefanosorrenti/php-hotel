@@ -57,7 +57,7 @@
     
     <!-- Header -->
      <header>
-        <h1 class='text-danger'>Lista Hotel</h1>
+        <h1 class='text-danger text-center p-3'>LISTA HOTEL</h1>
      </header>
 
 
@@ -65,7 +65,7 @@
     <main>
 
         <!-- Table -->
-         <table>
+         <table class="table table-striped-columns">
             <thead>
 
                 <tr>
