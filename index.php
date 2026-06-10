@@ -64,6 +64,17 @@
     <!-- Main -->
     <main>
 
+        <!-- Form section -->
+         <section>
+            <h2>Filtri:</h2>
+            <form>
+                <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+                <label class="form-check-label" for="defaultCheck1">
+                Parcheggio disponibile
+                </label>
+            </form>
+         </section>
+
         <!-- Table -->
          <table class="table table-striped-columns">
             <thead>
@@ -83,8 +94,16 @@
                 <?php foreach($hotels as $hotel) { ?>
 
                     <tr>
-                        <?php foreach($hotel as $key){?>
-                        <td><?php  echo $key ?></td>
+                        <?php foreach($hotel as $key => $value){
+                            
+                            if($key === 'parking' && $value === true) {
+                                echo '<td>Disponibile</td>';
+                            } elseif($key === 'parking' && $value === false) {
+                                echo '<td>Non disponibile</td>';
+                            };
+                            
+                            ?>
+                        <td><?php  echo $value ?></td>
                         <?php } ?>
 
                     </tr>
