@@ -40,6 +40,11 @@
 
     ];
 
+    
+    $filterParking = $_GET["filtraParcheggio"] ? $_GET["filtraParcheggio"] : 'off';
+
+    
+
     ?>
 
 
@@ -67,11 +72,14 @@
         <!-- Form section -->
          <section>
             <h2>Filtri:</h2>
-            <form>
-                <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
-                <label class="form-check-label" for="defaultCheck1">
+            <form >
+                <input class="form-check-input" type="checkbox" value='on' name="filtraParcheggio">
+                <label class="form-check-label" for="filtraParcheggio">
                 Parcheggio disponibile
                 </label>
+                
+
+                <button class=' btn btn-primary' type='submit' method='GET'>OK</button>
             </form>
          </section>
 
@@ -90,25 +98,50 @@
             </thead>
 
             <tbody>
+                <?php if($filterParking === 'off') { ?>
 
                 <?php foreach($hotels as $hotel) { ?>
 
+                        <tr>
+                            
+                            <?php foreach($hotel as $key => $value){
+                                
+                                if($key === 'parking' && $value === true) {
+                                    echo '<td>Disponibile</td>';
+                                } elseif($key === 'parking' && $value === false) {
+                                    echo '<td>Non disponibile</td>';
+                                };?>
+                                <td><?php  echo $value ?></td>
+                            <?php } ?>
+
+                        </tr>
+
+                    <?php } ?>
+                        
+
+                <?php } elseif($filterParking === 'on') {?>
+                    
+                    
+                <?php foreach($hotels as $hotel) { ?>
+                    
                     <tr>
-                        <?php foreach($hotel as $key => $value){
-                            
-                            if($key === 'parking' && $value === true) {
-                                echo '<td>Disponibile</td>';
-                            } elseif($key === 'parking' && $value === false) {
-                                echo '<td>Non disponibile</td>';
-                            };
-                            
-                            ?>
-                        <td><?php  echo $value ?></td>
-                        <?php } ?>
+                        <?php if($hotel["parking"] === true) {?>
+
+                            <?php foreach($hotel as $key => $value){ 
+                                if($key === 'parking' && $value === true) {
+                                    echo '<td>Disponibile</td>';
+                                }?>
+
+                                <td><?php echo $value ?></td>
+                            <?php } ?>
+
+                        <?php }?>
 
                     </tr>
-
-                <?php } ?>
+                <?php  } ?>
+                    
+                    
+                <?php };?>
             </tbody>
 
             
